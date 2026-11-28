@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подорожі</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #f4f4f4;
+            padding-bottom: 60px;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            margin-left: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .menu-links {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu-item {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        .menu-item-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .menu-item-link:hover, .menu-item-link.active {
+            color: #ff6f61;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') no-repeat center center/cover;
+            height: 100vh;
+            color: white;
+        }
+
+        .hero-info {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 10px;
+            width: 720px;
+            max-width: 90%;
+            box-sizing: border-box;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            margin: 0;
+        }
+
+        .hero-text {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+
+        .intro, .destinations, .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .intro-title, .destinations-title, .contact-title {
+            font-size: 40px;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .card {
+            display: flex;
+            margin: 20px 0;
+            padding: 20px;
+            width: 900px;
+            max-width: 100%;
+            box-sizing: border-box;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .card-content {
+            text-align: left;
+        }
+
+        .card-title {
+            margin-top: 0;
+            color: #0073e6;
+        }
+
+        .card-list {
+            padding: 0;
+            list-style: none;
+        }
+
+        .card-list-item {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .destinations-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .destination {
+            margin: 15px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            width: 30%;
+            box-sizing: border-box;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .destination:hover {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .destination-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            box-sizing: border-box;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff6f61;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-button:hover {
+            background-color: #e55a50;
+        }
+
+        .footer {
+            padding: 10px 0;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .footer-info {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="head">
+        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=200&q=80" class="logo" alt="логотип">
+        <nav class="menu">
+            <ul class="menu-links">
+                <li class="menu-item"><a class="menu-item-link active" onclick="openPage('home', this)">Головна</a></li>
+                <li class="menu-item"><a class="menu-item-link" onclick="openPage('destinations', this)">Напрямки</a></li>
+                <li class="menu-item"><a class="menu-item-link" onclick="openPage('contact', this)">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-info">
+                <h1 class="hero-title">Ласкаво просимо до світу подорожей!</h1>
+                <p class="hero-text">Відкрийте для себе нові місця та враження.</p>
+            </div>
+        </section>
+
+        <section class="intro">
+            <h2 class="intro-title">Чому обрати нас?</h2>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80" alt="Найкращі напрямки" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Найкращі напрямки для вашої подорожі:</h3>
+                    <ul class="card-list">
+                        <li class="card-list-item">Екзотичні острови</li>
+                        <li class="card-list-item">Історичні міста</li>
+                        <li class="card-list-item">Культурні центри</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&q=80" alt="Індивідуальні тури" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Індивідуальні тури під ваші потреби:</h3>
+                    <ul class="card-list">
+                        <li class="card-list-item">Сімейні тури</li>
+                        <li class="card-list-item">Романтичні подорожі</li>
+                        <li class="card-list-item">Екстремальні пригоди</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Відмінний сервіс" class="card-img">
+                <div class="card-content">
+                    <h3 class="card-title">Відмінний сервіс:</h3>
+                    <ul class="card-list">
+                        <li class="card-list-item">24/7 підтримка клієнтів</li>
+                        <li class="card-list-item">Зручне бронювання</li>
+                        <li class="card-list-item">Гарантована якість послуг</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="destinations" class="page">
+        <section class="destinations">
+            <h2 class="destinations-title">Популярні напрямки</h2>
+            <div class="destinations-container">
+                <div class="destination">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Напрямок 1" class="destination-img">
+                    <h3 class="destination-title">Париж, Франція</h3>
+                    <p class="destination-text">Романтичні прогулянки та історичні пам'ятки.</p>
+                </div>
+
+                <div class="destination">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="Напрямок 2" class="destination-img">
+                    <h3 class="destination-title">Нью-Йорк, США</h3>
+                    <p class="destination-text">Місто, що ніколи не спить.</p>
+                </div>
+
+                <div class="destination">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Напрямок 3" class="destination-img">
+                    <h3 class="destination-title">Токіо, Японія</h3>
+                    <p class="destination-text">Сучасна культура та традиційні цінності.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="contact" class="page">
+        <section class="contact">
+            <h2 class="contact-title">Контакти</h2>
+            <form class="form" onsubmit="event.preventDefault(); alert('Повідомлення відправлено!'); this.reset();">
+                <label for="name" class="form-label">Ім'я:</label>
+                <input type="text" id="name" class="form-input" required>
+
+                <label for="email" class="form-label">Електронна пошта:</label>
+                <input type="email" id="email" class="form-input" required>
+
+                <label for="message" class="form-label">Повідомлення:</label>
+                <textarea id="message" rows="4" class="form-textarea" required></textarea>
+
+                <button type="submit" class="form-button">Відправити</button>
+            </form>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-info">&copy; 2026 Подорожі. Автор: Ростислав Куров. Всі права захищено.</p>
+    </footer>
+
+    <script>
+        function openPage(pageId, link) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-item-link').forEach(a => a.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            link.classList.add('active');
+        }
+    </script>
+</body>
+</html>
